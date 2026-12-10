@@ -1,0 +1,37 @@
+﻿# Python environment and cache
+backend/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Local databases and uploaded documents
+backend/storage/
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend dependencies and build files
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# AI tool runtime files
+.github/
+
+# AI tool runtime files
+.github/

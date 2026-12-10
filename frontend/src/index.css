@@ -1,0 +1,383 @@
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    color: #1e293b;
+    background: #f8f9fc;
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #f8f9fc;
+    color: #1e293b;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: #ddd6fe;
+    color: #4c1d95;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 20px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* =========================================
+   LOCALMIND AI — PREMIUM CHAT WORKSPACE
+   ========================================= */
+
+.localmind-chat {
+  --lm-primary: #176b5b;
+  --lm-primary-dark: #105447;
+  --lm-primary-soft: #e8f3ee;
+  --lm-accent: #e58b69;
+  --lm-canvas: #f5f7f3;
+  --lm-border: #e5ebe5;
+  --lm-text: #20332c;
+  --lm-muted: #84918a;
+
+  background: var(--lm-canvas) !important;
+  color: var(--lm-text);
+  isolation: isolate;
+}
+
+.localmind-chat ::selection {
+  background: #cce7dc;
+  color: #105447;
+}
+
+/* Main surfaces */
+
+.localmind-chat .bg-slate-50 {
+  background-color: var(--lm-canvas) !important;
+}
+
+.localmind-chat .bg-white {
+  background-color: #fff !important;
+}
+
+.localmind-chat .border-slate-200 {
+  border-color: var(--lm-border) !important;
+}
+
+.localmind-chat .border-slate-100 {
+  border-color: #edf1ed !important;
+}
+
+/* Primary color system */
+
+.localmind-chat .bg-violet-600 {
+  background-color: var(--lm-primary) !important;
+}
+
+.localmind-chat .hover\:bg-violet-700:hover {
+  background-color: var(--lm-primary-dark) !important;
+}
+
+.localmind-chat .text-violet-600,
+.localmind-chat .text-violet-700 {
+  color: var(--lm-primary) !important;
+}
+
+.localmind-chat .bg-violet-50,
+.localmind-chat .bg-violet-100 {
+  background-color: var(--lm-primary-soft) !important;
+}
+
+.localmind-chat .border-violet-100,
+.localmind-chat .border-violet-200 {
+  border-color: #d5e9df !important;
+}
+
+.localmind-chat .hover\:border-violet-200:hover,
+.localmind-chat .hover\:border-violet-400:hover {
+  border-color: #a6cdbb !important;
+}
+
+.localmind-chat .hover\:text-violet-600:hover {
+  color: var(--lm-primary) !important;
+}
+
+.localmind-chat .focus-within\:border-violet-300:focus-within {
+  border-color: #78ad99 !important;
+}
+
+.localmind-chat .focus-within\:ring-violet-100:focus-within {
+  --tw-ring-color: #e0f0e7 !important;
+}
+
+/* Header */
+
+.localmind-chat header {
+  background: rgba(255,255,255,.94) !important;
+  backdrop-filter: blur(18px);
+  border-color: var(--lm-border) !important;
+  box-shadow: 0 3px 18px rgba(30, 60, 45, .025);
+}
+
+.localmind-chat header h1 {
+  letter-spacing: -.035em;
+}
+
+.localmind-chat header .rounded-xl {
+  transition: all .2s ease;
+}
+
+/* History sidebar */
+
+.localmind-chat aside {
+  background: #fff !important;
+  border-color: var(--lm-border) !important;
+}
+
+.localmind-chat aside button {
+  transition: background .2s ease, border-color .2s ease,
+    color .2s ease, transform .2s ease;
+}
+
+.localmind-chat aside .group:hover {
+  transform: translateY(-1px);
+}
+
+/* Welcome area */
+
+.localmind-chat h2 {
+  color: #1b352b !important;
+  letter-spacing: -.055em !important;
+  line-height: 1.13;
+}
+
+.localmind-chat .py-8 > .inline-flex.h-14 {
+  background: linear-gradient(145deg, #dceee4, #f2e9db) !important;
+  color: var(--lm-primary) !important;
+  box-shadow: 0 10px 28px rgba(23, 107, 91, .09);
+}
+
+.localmind-chat .grid.sm\:grid-cols-3 > button {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  border: 1px solid #e4ebe4 !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, #fff, #fbfcf9) !important;
+  box-shadow: 0 5px 20px rgba(30, 55, 40, .025);
+}
+
+.localmind-chat .grid.sm\:grid-cols-3 > button:hover {
+  border-color: #b6d6c5 !important;
+  box-shadow: 0 14px 30px rgba(30, 75, 55, .075);
+  transform: translateY(-4px);
+}
+
+.localmind-chat .grid.sm\:grid-cols-3 > button > div {
+  background: var(--lm-primary-soft) !important;
+  color: var(--lm-primary) !important;
+}
+
+/* Conversation messages */
+
+.localmind-chat .rounded-2xl {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.localmind-chat .whitespace-pre-wrap.rounded-2xl {
+  line-height: 1.85;
+  letter-spacing: -.008em;
+}
+
+.localmind-chat .bg-violet-600.text-white {
+  background: linear-gradient(135deg, #176b5b, #21836e) !important;
+  box-shadow: 0 7px 18px rgba(23, 107, 91, .13);
+}
+
+.localmind-chat .rounded-tl-sm.border {
+  border-color: #e6ece6 !important;
+  box-shadow: 0 5px 18px rgba(25, 55, 35, .035);
+}
+
+/* Assistant and user avatars */
+
+.localmind-chat .rounded-xl.bg-violet-100 {
+  background: linear-gradient(145deg, #e4f1e9, #edf3e9) !important;
+  color: var(--lm-primary) !important;
+}
+
+/* Evidence cards */
+
+.localmind-chat .overflow-hidden.rounded-2xl.border.bg-white {
+  border-color: #e4ebe5 !important;
+  border-radius: 17px !important;
+  box-shadow: 0 3px 12px rgba(25, 55, 35, .025);
+}
+
+.localmind-chat .overflow-hidden.rounded-2xl.border.bg-white:hover {
+  border-color: #c5dccd !important;
+  box-shadow: 0 8px 24px rgba(25, 55, 35, .055);
+}
+
+.localmind-chat .h-1\.5.overflow-hidden {
+  background: #edf1ed !important;
+}
+
+.localmind-chat .h-1\.5 .bg-violet-500 {
+  background: var(--lm-primary) !important;
+}
+
+/* Input area */
+
+.localmind-chat textarea {
+  color: var(--lm-text) !important;
+  line-height: 1.6;
+}
+
+.localmind-chat textarea::placeholder {
+  color: #a1ada5 !important;
+}
+
+.localmind-chat .focus-within\:ring-4 {
+  box-shadow: 0 0 0 4px rgba(23, 107, 91, .07);
+}
+
+.localmind-chat .border-t.bg-white {
+  border-color: var(--lm-border) !important;
+}
+
+.localmind-chat .border-t.bg-white .rounded-2xl.border {
+  background: #fbfcfa !important;
+  border-color: #dfe8df !important;
+  border-radius: 19px !important;
+  box-shadow: 0 5px 20px rgba(25, 55, 35, .035);
+}
+
+.localmind-chat .border-t.bg-white .rounded-2xl.border:focus-within {
+  border-color: #8dbba2 !important;
+  box-shadow: 0 0 0 4px rgba(23, 107, 91, .075);
+}
+
+.localmind-chat button:disabled {
+  cursor: not-allowed;
+}
+
+/* Evidence panel */
+
+.localmind-chat .border-violet-100.bg-violet-50 {
+  background: linear-gradient(145deg, #edf5ee, #f5f7ed) !important;
+  border-color: #dce9dc !important;
+}
+
+.localmind-chat .border-dashed {
+  border-color: #d7e3d9 !important;
+}
+
+/* Scrollbars */
+
+.localmind-chat * {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd8ce transparent;
+}
+
+.localmind-chat *::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.localmind-chat *::-webkit-scrollbar-thumb {
+  background: #cbd8ce;
+  border-radius: 20px;
+}
+
+/* Smooth interaction */
+
+.localmind-chat button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.localmind-chat button:focus-visible,
+.localmind-chat a:focus-visible,
+.localmind-chat textarea:focus-visible,
+.localmind-chat input:focus-visible {
+  outline: 2px solid #5d9b80;
+  outline-offset: 3px;
+}
+
+/* Responsive refinements */
+
+@media (max-width: 1023px) {
+  .localmind-chat {
+    min-height: 560px;
+  }
+
+  .localmind-chat .max-w-4xl {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .localmind-chat h2 {
+    font-size: 29px;
+  }
+
+  .localmind-chat .grid.sm\:grid-cols-3 > button {
+    min-height: 125px;
+  }
+
+  .localmind-chat .whitespace-pre-wrap.rounded-2xl {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .localmind-chat *,
+  .localmind-chat *::before,
+  .localmind-chat *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
