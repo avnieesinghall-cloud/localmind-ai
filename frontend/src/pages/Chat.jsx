@@ -494,6 +494,233 @@ function MessageBubble({ message, onOpenSource }) {
 }
 
 // --------------------------------------------------
+// HISTORY SIDEBAR CONTENT
+// --------------------------------------------------
+
+function HistorySidebarContent({
+  mobile = false,
+  onClose,
+  onNewChat,
+  loading,
+  saving,
+  conversations,
+  historyLoading,
+  activeConversationId,
+  onOpenConversation,
+  onStartRename,
+  onDeleteConversation,
+  editingConversationId,
+  editingTitle,
+  onEditingTitleChange,
+  onRename,
+  onCancelRename,
+}) {
+  return (
+    <div className="flex h-full flex-col bg-white">
+      <div className="flex items-center justify-between border-b border-slate-100 px-5 py-5">
+        <div>
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+              <History size={16} />
+            </div>
+
+            <h3 className="text-sm font-bold text-slate-900">
+              Chat history
+            </h3>
+          </div>
+
+          <p className="mt-1.5 pl-10 text-[11px] text-slate-400">
+            Your saved conversations
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          title="Close chat history"
+          className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+        >
+          <X size={16} />
+        </button>
+      </div>
+
+      <button
+        type="button"
+        onClick={onNewChat}
+        disabled={loading || saving}
+        className="mx-4 mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#087F72] px-4 py-3 text-xs font-bold text-white shadow-sm shadow-teal-900/10 transition hover:bg-[#066B61] disabled:opacity-50"
+      >
+        <Plus size={15} />
+        New conversation
+      </button>
+
+      <div className="flex-1 overflow-y-auto p-3">
+        <div className="mb-3 flex items-center justify-between px-2">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+            Recent chats
+          </p>
+
+          <span className="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">
+            {conversations.length}
+          </span>
+        </div>
+
+        {historyLoading ? (
+          <div className="flex items-center justify-center py-10">
+            <LoaderCircle
+              size={19}
+              className="animate-spin text-teal-600"
+            />
+          </div>
+        ) : conversations.length > 0 ? (
+          <div className="space-y-1.5">
+            {conversations.map((conversation) => (
+              <div
+                key={conversation.id}
+                className={`group rounded-xl border transition ${
+                  activeConversationId === conversation.id
+                    ? "border-teal-200 bg-teal-50/80"
+                    : "border-transparent hover:border-slate-200 hover:bg-slate-50"
+                }`}
+              >
+                <div className="flex items-start gap-2 p-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onOpenConversation(conversation.id)}
+                    className="min-w-0 flex-1 text-left"
+                    disabled={loading || saving}
+                  >
+                    <div className="flex items-center gap-2">
+                      <MessageCircle
+                        size={14}
+                        className={`shrink-0 ${
+                          activeConversationId === conversation.id
+                            ? "text-teal-700"
+                            : "text-slate-400"
+                        }`}
+                      />
+
+                      <span className="truncate text-xs font-semibold text-slate-700">
+                        {getConversationTitle(conversation.title)}
+                      </span>
+                    </div>
+
+                    <div className="mt-2 flex items-center gap-1.5 pl-5 text-[10px] text-slate-400">
+                      <Clock3 size={10} />
+                      {formatConversationDate(
+                        conversation.updated_at ||
+                          conversation.created_at
+                      )}
+
+                      {conversation.message_count !== undefined && (
+                        <>
+                          <span>·</span>
+                          {conversation.message_count} messages
+                        </>
+                      )}
+                    </div>
+                  </button>
+
+                  <div className="flex shrink-0 flex-col gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
+                    <button
+                      type="button"
+                      onClick={() => onStartRename(conversation)}
+                      title="Rename conversation"
+                      className="rounded-md p-1.5 text-slate-400 hover:bg-white hover:text-teal-700"
+                    >
+                      <Pencil size={12} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onDeleteConversation(conversation.id)}
+                      title="Delete conversation"
+                      className="rounded-md p-1.5 text-slate-400 hover:bg-white hover:text-red-500"
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
+                </div>
+
+                {editingConversationId === conversation.id && (
+                  <div className="border-t border-slate-200 p-2">
+                    <input
+                      value={editingTitle}
+                      onChange={(event) =>
+                        onEditingTitleChange(event.target.value)
+                      }
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") {
+                          onRename(conversation.id);
+                        }
+
+                        if (event.key === "Escape") {
+                          onCancelRename();
+                        }
+                      }}
+                      autoFocus
+                      maxLength={150}
+                      className="w-full rounded-lg border border-teal-200 px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-teal-100"
+                    />
+
+                    <div className="mt-2 flex justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={onCancelRename}
+                        className="rounded-lg px-2 py-1 text-[10px] text-slate-500 hover:bg-slate-100"
+                      >
+                        Cancel
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onRename(conversation.id)}
+                        className="rounded-lg bg-teal-700 px-2 py-1 text-[10px] font-semibold text-white hover:bg-teal-800"
+                      >
+                        Save
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="px-3 py-10 text-center">
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+              <History size={18} />
+            </div>
+
+            <p className="text-xs font-semibold text-slate-700">
+              No saved chats yet
+            </p>
+
+            <p className="mt-1 text-[11px] leading-5 text-slate-400">
+              Your conversations will appear here automatically.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {!mobile && (
+        <div className="border-t border-slate-100 p-4">
+          <div className="flex items-start gap-2.5 rounded-xl border border-teal-100 bg-teal-50/70 p-3">
+            <LockKeyhole
+              size={15}
+              className="mt-0.5 shrink-0 text-teal-700"
+            />
+
+            <p className="text-[10px] leading-5 text-slate-600">
+              Your chat history is stored locally in your backend database.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// --------------------------------------------------
 // MAIN CHAT PAGE
 // --------------------------------------------------
 
@@ -521,6 +748,13 @@ export default function Chat() {
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const nextMessageIdRef = useRef(1);
+
+  const getNextMessageId = (prefix) => {
+    const id = nextMessageIdRef.current;
+    nextMessageIdRef.current += 1;
+    return `${prefix}-${id}`;
+  };
 
   const messagesRef = useRef(messages);
   const activeConversationIdRef = useRef(activeConversationId);
@@ -578,7 +812,37 @@ export default function Chat() {
   };
 
   useEffect(() => {
-    loadConversations();
+    let active = true;
+
+    const initConversations = async () => {
+      try {
+        const response = await getConversations();
+        const items = Array.isArray(response)
+          ? response
+          : response?.conversations || response?.items || [];
+
+        if (active) {
+          setConversations(items);
+        }
+      } catch (err) {
+        console.error("Could not load conversations:", err);
+        if (active) {
+          setError(
+            "Could not load saved conversations. Check your backend connection."
+          );
+        }
+      } finally {
+        if (active) {
+          setHistoryLoading(false);
+        }
+      }
+    };
+
+    initConversations();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   // --------------------------------------------------
@@ -859,7 +1123,7 @@ export default function Chat() {
     if (!question || loading || saving) return;
 
     const userMessage = {
-      id: `user-${Date.now()}`,
+      id: getNextMessageId("user"),
       role: "user",
       content: question,
       time: formatTime(),
@@ -898,7 +1162,7 @@ export default function Chat() {
       }
 
       const assistantMessage = {
-        id: `assistant-${Date.now()}`,
+        id: getNextMessageId("assistant"),
         role: "assistant",
         content:
           data.answer ||
@@ -935,10 +1199,10 @@ export default function Chat() {
       setError(errorMessage);
 
       const assistantError = {
-        id: `error-${Date.now()}`,
+        id: getNextMessageId("error"),
         role: "assistant",
         content:
-          `I couldn't complete your document search.\n\n${errorMessage}\n\nPlease check that the FastAPI backend and Ollama embedding service are running, then try again.`,
+          `I couldn't complete your document search.\n\n${errorMessage}\n\nPlease check that the FastAPI backend and Gemini API key are configured, then try again.`,
         time: formatTime(),
         sources: [],
         isError: true,
@@ -977,224 +1241,6 @@ export default function Chat() {
   };
 
   // --------------------------------------------------
-  // HISTORY SIDEBAR CONTENT
-  // --------------------------------------------------
-
-  const HistoryContent = ({ mobile = false }) => (
-    <div className="flex h-full flex-col bg-white">
-      <div className="flex items-center justify-between border-b border-slate-100 px-5 py-5">
-        <div>
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-              <History size={16} />
-            </div>
-
-            <h3 className="text-sm font-bold text-slate-900">
-              Chat history
-            </h3>
-          </div>
-
-          <p className="mt-1.5 pl-10 text-[11px] text-slate-400">
-            Your saved conversations
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() =>
-            mobile
-              ? setMobileHistoryOpen(false)
-              : setShowHistory(false)
-          }
-          title="Close chat history"
-          className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-        >
-          <X size={16} />
-        </button>
-      </div>
-
-      <button
-        type="button"
-        onClick={handleNewChat}
-        disabled={loading || saving}
-        className="mx-4 mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#087F72] px-4 py-3 text-xs font-bold text-white shadow-sm shadow-teal-900/10 transition hover:bg-[#066B61] disabled:opacity-50"
-      >
-        <Plus size={15} />
-        New conversation
-      </button>
-
-      <div className="flex-1 overflow-y-auto p-3">
-        <div className="mb-3 flex items-center justify-between px-2">
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-            Recent chats
-          </p>
-
-          <span className="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">
-            {conversations.length}
-          </span>
-        </div>
-
-        {historyLoading ? (
-          <div className="flex items-center justify-center py-10">
-            <LoaderCircle
-              size={19}
-              className="animate-spin text-teal-600"
-            />
-          </div>
-        ) : conversations.length > 0 ? (
-          <div className="space-y-1.5">
-            {conversations.map((conversation) => (
-              <div
-                key={conversation.id}
-                className={`group rounded-xl border transition ${
-                  activeConversationId === conversation.id
-                    ? "border-teal-200 bg-teal-50/80"
-                    : "border-transparent hover:border-slate-200 hover:bg-slate-50"
-                }`}
-              >
-                <div className="flex items-start gap-2 p-2.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleOpenConversation(conversation.id)
-                    }
-                    className="min-w-0 flex-1 text-left"
-                    disabled={loading || saving}
-                  >
-                    <div className="flex items-center gap-2">
-                      <MessageCircle
-                        size={14}
-                        className={`shrink-0 ${
-                          activeConversationId === conversation.id
-                            ? "text-teal-700"
-                            : "text-slate-400"
-                        }`}
-                      />
-
-                      <span className="truncate text-xs font-semibold text-slate-700">
-                        {getConversationTitle(conversation.title)}
-                      </span>
-                    </div>
-
-                    <div className="mt-2 flex items-center gap-1.5 pl-5 text-[10px] text-slate-400">
-                      <Clock3 size={10} />
-                      {formatConversationDate(
-                        conversation.updated_at ||
-                          conversation.created_at
-                      )}
-
-                      {conversation.message_count !== undefined && (
-                        <>
-                          <span>·</span>
-                          {conversation.message_count} messages
-                        </>
-                      )}
-                    </div>
-                  </button>
-
-                  <div className="flex shrink-0 flex-col gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
-                    <button
-                      type="button"
-                      onClick={() => startRename(conversation)}
-                      title="Rename conversation"
-                      className="rounded-md p-1.5 text-slate-400 hover:bg-white hover:text-teal-700"
-                    >
-                      <Pencil size={12} />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleDeleteConversation(conversation.id)
-                      }
-                      title="Delete conversation"
-                      className="rounded-md p-1.5 text-slate-400 hover:bg-white hover:text-red-500"
-                    >
-                      <Trash2 size={12} />
-                    </button>
-                  </div>
-                </div>
-
-                {editingConversationId === conversation.id && (
-                  <div className="border-t border-slate-200 p-2">
-                    <input
-                      value={editingTitle}
-                      onChange={(event) =>
-                        setEditingTitle(event.target.value)
-                      }
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter") {
-                          handleRename(conversation.id);
-                        }
-
-                        if (event.key === "Escape") {
-                          setEditingConversationId(null);
-                        }
-                      }}
-                      autoFocus
-                      maxLength={150}
-                      className="w-full rounded-lg border border-teal-200 px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-teal-100"
-                    />
-
-                    <div className="mt-2 flex justify-end gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setEditingConversationId(null)
-                        }
-                        className="rounded-lg px-2 py-1 text-[10px] text-slate-500 hover:bg-slate-100"
-                      >
-                        Cancel
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleRename(conversation.id)
-                        }
-                        className="rounded-lg bg-teal-700 px-2 py-1 text-[10px] font-semibold text-white hover:bg-teal-800"
-                      >
-                        Save
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="px-3 py-10 text-center">
-            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-              <History size={18} />
-            </div>
-
-            <p className="text-xs font-semibold text-slate-700">
-              No saved chats yet
-            </p>
-
-            <p className="mt-1 text-[11px] leading-5 text-slate-400">
-              Your conversations will appear here automatically.
-            </p>
-          </div>
-        )}
-      </div>
-
-      <div className="border-t border-slate-100 p-4">
-        <div className="flex items-start gap-2.5 rounded-xl border border-teal-100 bg-teal-50/70 p-3">
-          <LockKeyhole
-            size={15}
-            className="mt-0.5 shrink-0 text-teal-700"
-          />
-
-          <p className="text-[10px] leading-5 text-slate-600">
-            Your chat history is stored locally in your backend database.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-
-  // --------------------------------------------------
   // UI
   // --------------------------------------------------
 
@@ -1213,7 +1259,23 @@ export default function Chat() {
             className="hidden shrink-0 overflow-hidden border-r border-slate-200/80 bg-white lg:block"
           >
             <div className="h-full w-[260px]">
-              <HistoryContent />
+              <HistorySidebarContent
+                onClose={() => setShowHistory(false)}
+                onNewChat={handleNewChat}
+                loading={loading}
+                saving={saving}
+                conversations={conversations}
+                historyLoading={historyLoading}
+                activeConversationId={activeConversationId}
+                onOpenConversation={handleOpenConversation}
+                onStartRename={startRename}
+                onDeleteConversation={handleDeleteConversation}
+                editingConversationId={editingConversationId}
+                editingTitle={editingTitle}
+                onEditingTitleChange={setEditingTitle}
+                onRename={handleRename}
+                onCancelRename={() => setEditingConversationId(null)}
+              />
             </div>
           </motion.aside>
         )}
@@ -1241,7 +1303,24 @@ export default function Chat() {
               transition={{ duration: 0.22 }}
               className="absolute inset-y-0 left-0 z-50 w-[min(88vw,320px)] border-r border-slate-200 bg-white shadow-2xl lg:hidden"
             >
-              <HistoryContent mobile />
+              <HistorySidebarContent
+                mobile
+                onClose={() => setMobileHistoryOpen(false)}
+                onNewChat={handleNewChat}
+                loading={loading}
+                saving={saving}
+                conversations={conversations}
+                historyLoading={historyLoading}
+                activeConversationId={activeConversationId}
+                onOpenConversation={handleOpenConversation}
+                onStartRename={startRename}
+                onDeleteConversation={handleDeleteConversation}
+                editingConversationId={editingConversationId}
+                editingTitle={editingTitle}
+                onEditingTitleChange={setEditingTitle}
+                onRename={handleRename}
+                onCancelRename={() => setEditingConversationId(null)}
+              />
             </motion.aside>
           </>
         )}
@@ -1646,8 +1725,8 @@ export default function Chat() {
                 </div>
 
                 <p className="text-xs leading-5 text-slate-600">
-                  Document retrieval uses your configured FastAPI, Ollama
-                  embedding model and ChromaDB services.
+                  Document retrieval uses your FastAPI backend, Gemini
+                  embedding model, and local ChromaDB services.
                 </p>
               </div>
 
@@ -1668,7 +1747,7 @@ export default function Chat() {
                   <div className="flex justify-between gap-2">
                     <span className="text-slate-400">Embeddings</span>
                     <span className="font-semibold text-slate-700">
-                      Nomic
+                      Gemini
                     </span>
                   </div>
 

@@ -77,11 +77,15 @@ function getErrorMessage(error) {
     return 'The upload is taking longer than expected. Check the backend and try again.'
   }
 
+  if (error.message) {
+    return error.message
+  }
+
   if (!error.response) {
     return 'Cannot connect to LocalMind backend. Make sure FastAPI is running.'
   }
 
-  return error.message || 'Something went wrong while processing this document.'
+  return 'Something went wrong while processing this document.'
 }
 
 function StatCard({ icon: Icon, title, value, subtitle, accent }) {
@@ -675,8 +679,8 @@ export default function KnowledgeBase() {
             </div>
 
             <p className="mt-2 max-w-3xl text-xs leading-6 text-[#698575]">
-              LocalMind processes documents through your locally running FastAPI,
-              Ollama and ChromaDB services. Uploaded files are stored in your
+              LocalMind processes documents through your FastAPI backend,
+              Gemini API, and local ChromaDB vector store. Uploaded files are stored in your
               project's local storage directory.
             </p>
           </div>

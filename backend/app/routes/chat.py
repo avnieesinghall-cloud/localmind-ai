@@ -4,9 +4,11 @@ import re
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.services.ollama_service import (
+from app.services.gemini_service import (
+    CHAT_MODEL,
+    EMBED_MODEL,
+    generate_answer,
     generate_embedding,
-    generate_answer
 )
 from app.services.chroma_service import search_documents
 
@@ -270,7 +272,7 @@ def chat_with_documents(request: ChatRequest):
                 "sources": [],
                 "retrieval": {
                     "method": "semantic_search",
-                    "embedding_model": "nomic-embed-text",
+                    "embedding_model": EMBED_MODEL,
                     "model_used_for_generation": False,
                     "generation_status": "not_run",
                     "results_count": 0
@@ -317,7 +319,7 @@ def chat_with_documents(request: ChatRequest):
                 "sources": [],
                 "retrieval": {
                     "method": "semantic_search",
-                    "embedding_model": "nomic-embed-text",
+                    "embedding_model": EMBED_MODEL,
                     "model_used_for_generation": False,
                     "generation_status": "not_run",
                     "document_intent": intent,
@@ -360,8 +362,8 @@ def chat_with_documents(request: ChatRequest):
             "sources": sources,
             "retrieval": {
                 "method": "semantic_search",
-                "embedding_model": "nomic-embed-text",
-                "generation_model": "qwen2.5:0.5b",
+                "embedding_model": EMBED_MODEL,
+                "generation_model": CHAT_MODEL,
                 "model_used_for_generation": model_used,
                 "generation_status": generation_status,
                 "document_intent": intent,

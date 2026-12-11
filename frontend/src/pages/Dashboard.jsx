@@ -8,8 +8,6 @@ import {
   ArrowUpRight,
   BookOpen,
   BrainCircuit,
-  CheckCircle2,
-  ChevronRight,
   Cpu,
   Database,
   FileCode2,
@@ -316,14 +314,38 @@ export default function Dashboard() {
 
   // Initial load and automatic refresh.
   useEffect(() => {
-    fetchStatus();
+    let active = true;
+
+    const loadStatus = async () => {
+      try {
+        const response = await getSystemStatus();
+        if (active) {
+          setSystemStatus(response?.data ?? response);
+        }
+      } catch (error) {
+        console.error("Unable to fetch system status:", error);
+        if (active) {
+          setSystemStatus(null);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+          setRefreshing(false);
+        }
+      }
+    };
+
+    loadStatus();
 
     const interval = setInterval(() => {
-      fetchStatus();
+      loadStatus();
     }, 10000);
 
-    return () => clearInterval(interval);
-  }, [fetchStatus]);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, []);
 
   // Filter documents.
   const filteredDocuments = useMemo(() => {
@@ -341,12 +363,14 @@ export default function Dashboard() {
   // ------------------------------------------------
 
   const backendConnected = systemStatus?.backend === "connected";
-  const ollamaConnected = systemStatus?.ollama === "connected";
+  const aiConnected =
+    (systemStatus?.gemini ?? systemStatus?.ollama) === "connected";
   const chromaConnected = systemStatus?.chroma === "connected";
 
   const indexedChunks = systemStatus?.indexed_chunks ?? "—";
 
-  const modelNames = systemStatus?.ollama_models ?? [];
+  const modelNames =
+    systemStatus?.gemini_models ?? systemStatus?.ollama_models ?? [];
 
   const modelCount = Array.isArray(modelNames)
     ? modelNames.length
@@ -354,7 +378,7 @@ export default function Dashboard() {
 
   const onlineServices = [
     backendConnected,
-    ollamaConnected,
+    aiConnected,
     chromaConnected,
   ].filter(Boolean).length;
 
@@ -396,7 +420,7 @@ export default function Dashboard() {
             </button>
 
             <Link
-              to="/upload"
+              to="/knowledge"
               className="flex h-10 items-center gap-2 rounded-xl bg-[#087F72] px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-[#066B60]"
             >
               <Plus size={15} />
@@ -447,7 +471,7 @@ export default function Dashboard() {
                 </Link>
 
                 <Link
-                  to="/upload"
+                  to="/knowledge"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/90 bg-white/75 px-5 py-3 text-sm font-semibold text-[#48685A] transition hover:bg-white"
                 >
                   <UploadCloud size={16} />
@@ -600,7 +624,7 @@ export default function Dashboard() {
             </div>
 
             <Link
-              to="/upload"
+              to="/knowledge"
               className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#C8DAD0] bg-[#F8FBF8] py-3 text-xs font-semibold text-[#668376] transition hover:border-[#087F72] hover:text-[#087F72]"
             >
               <Plus size={15} />
@@ -642,12 +666,12 @@ export default function Dashboard() {
               />
 
               <ServiceStatus
-                name="Ollama Engine"
-                description="Local language models"
+                name="Gemini AI"
+                description="Gemini language & embedding models"
                 status={
                   loading
                     ? null
-                    : systemStatus?.ollama ?? "disconnected"
+                    : (systemStatus?.gemini ?? systemStatus?.ollama) ?? "disconnected"
                 }
                 icon={Cpu}
               />

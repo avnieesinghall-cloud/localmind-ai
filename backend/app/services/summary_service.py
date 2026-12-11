@@ -1,5 +1,5 @@
 
-from app.services.ollama_service import generate_answer
+from app.services.gemini_service import generate_answer
 
 
 # =====================================================

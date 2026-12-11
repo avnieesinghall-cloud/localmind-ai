@@ -15,7 +15,7 @@ from app.services.document_processor import (
     process_document
 )
 
-from app.services.ollama_service import generate_embedding
+from app.services.gemini_service import generate_embedding
 
 from app.services.chroma_service import add_document_chunks
 
